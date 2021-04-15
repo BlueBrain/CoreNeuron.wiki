@@ -20,6 +20,10 @@ Here is a list of possible improvements, please add to it as appropriate!
 - Support for multiple GPUs per process
 - ...
 
-# External links
+# Links
+## Internal
+- https://github.com/BlueBrain/CoreNeuron/issues/201
+- https://github.com/BlueBrain/CoreNeuron/issues/253
+## External
 - [CoreNEURON data structure redesign](https://bbpteam.epfl.ch/project/spaces/display/BBPHPC/Coreneuron+data+structure+redesign) (restricted)
 - [CoreNEURON data structures](https://docs.google.com/presentation/d/1h1PiGL3EZNy-IluQ05ycd8ACSRwDs2bUCcCGrc9hl8A/edit#slide=id.p) (restricted, slides)
