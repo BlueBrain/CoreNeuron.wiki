@@ -29,3 +29,4 @@ Useful resources
 ## External
 - [CoreNEURON data structure redesign](https://bbpteam.epfl.ch/project/spaces/display/BBPHPC/Coreneuron+data+structure+redesign) (restricted)
 - [CoreNEURON data structures](https://docs.google.com/presentation/d/1h1PiGL3EZNy-IluQ05ycd8ACSRwDs2bUCcCGrc9hl8A/edit#slide=id.p) (restricted, slides)
+- [CoreNEURON report](https://bbpteam.epfl.ch/project/spaces/display/BBPHPC/Eurohack2015?preview=/22351539/22351838/CoreNeuron%20report.pdf) (restricted)
