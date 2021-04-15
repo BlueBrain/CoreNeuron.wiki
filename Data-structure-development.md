@@ -13,15 +13,17 @@ We would, therefore, like to improve in these areas as part of a re-write. For e
 ## New features
 Re-working this area of [Core]NEURON is also an opportunity to add support for new features and optimisations.
 Here is a list of possible improvements, please add to it as appropriate!
-- Support for placing data in different types of device/GPU memory (e.g. constants)
-- Reducing device/GPU memory requirements by copying more selectively
-- Finer grained control over NUMA domains / locality
-- Support for GPU programming models other than OpenACC
-- Support for multiple GPUs per process
+- Support for placing data in different types of device/GPU memory (e.g. constants -- this can include mechanism properties and matrix elements)
+- Reducing device/GPU memory requirements by copying more selectively (there is data relating to artificial mechanisms that never needs to go onto the device/GPU)
+- Finer grained control over NUMA domains / locality (unclear how explicit this needs to be; it may be fine to just allocate from pinned threads)
+- Support for GPU programming models other than OpenACC (perhaps move to OpenMP if support is now better; would like Intel/AMD GPU support)
+- Support for multiple GPUs per process (this is probably not important to us)
+- Support for monitoring mechanism properties' evolution on GPU, probably by buffering per-time-step on the device and doing batched copies to the host CPU (this is getting into implementation detail, but good to be aware)
 - ...
 
 # Links
-## Internal
+Useful resources
+## This GitHub repository
 - https://github.com/BlueBrain/CoreNeuron/issues/201
 - https://github.com/BlueBrain/CoreNeuron/issues/253
 ## External
