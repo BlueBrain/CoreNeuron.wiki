@@ -21,6 +21,14 @@ Here is a list of possible improvements, please add to it as appropriate!
 - Support for monitoring mechanism properties' evolution on GPU, probably by buffering per-time-step on the device and doing batched copies to the host CPU (this is getting into implementation detail, but good to be aware)
 - ...
 
+# Possible libraries/resources
+Here are some possible resources or libraries that could be used
+## Umpire
+[Umpire](https://github.com/LLNL/Umpire) is a fairly lightweight library providing a uniform interface for allocating host/device memory and moving data between different address spaces
+
+## CHAI
+[CHAI](https://github.com/LLNL/CHAI) is built on top of Umpire and provides an array type that tries to automate data migration between different address spaces.
+
 # Links
 Useful resources
 ## This GitHub repository
