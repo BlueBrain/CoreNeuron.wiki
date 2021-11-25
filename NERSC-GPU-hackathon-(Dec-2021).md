@@ -107,6 +107,7 @@ Tasks:
 
 ## Notes from Pramod's review
 
+Below errors should be fixed by: https://github.com/BlueBrain/CoreNeuron/pull/697
 
 * Using "some" of the above command I hit below error:
 
