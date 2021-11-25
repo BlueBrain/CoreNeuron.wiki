@@ -15,25 +15,28 @@ module load nvhpc/21.9
 The system-wide modules only go up to NVHPC 21.7, which has [known issues](https://forums.developer.nvidia.com/t/miscompilation-of-simple-cpu-code-with-nvc-21-7/187517) with NEURON.
 
 The instructions below use an installation of NVHPC 21.9 and mostly ignore the standard Cray environment.
-The current status is that the build succeeds but the tests do not.
 
 `-tp haswell` is required because `nvc++` defaults to `-tp zen` on the Perlmutter nodes, which defines `__ABM__` and causes Random123 to try and include `intrin.h`, which fails.
+
+MPI is disabled because it is not clear how to get a working CMake-discoverable MPI installation.
 ```
 pip install --upgrade pip
 pip install jinja2 pytest pyyaml sympy # one-time
 salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
-module purge
+module load PrgEnv-gnu # avoid PrgEnv-nvidia, which contains an older NVHPC
+module load gcc/9.3.0  # avoid GCC 11, which is incompatible with CUDA 11.0
+module unload cuda     # avoid the default CUDA 11.3, which is incompatible with the newer NVHPC
 module use /global/cfs/cdirs/ntrain9/NVHPC/21.9/modulefiles
 # Hacky way of finding versions of caliper and ninja
 module use /global/common/software/spackecp/perlmutter/e4s-21.11/modules/tcl/cray-sles15-zen2
-module load caliper/2.7.0-gcc-9.3.0-mpi ninja cmake/3.20.5 nvhpc/21.9 python
+module load caliper/2.7.0-gcc-9.3.0-mpi ninja cmake/3.20.5 nvhpc-nompi/21.9 python openmpi
 # nvc++ 21.9 refuses to use any of the CUDA versions available
 # export CUDA_HOME=$NVHPC_ROOT/cuda/11.4
 git clone --branch olupton/hackathon/benchmark git@github.com:BlueBrain/CoreNeuron.git
 cd CoreNeuron
 mkdir build
 cd build
-cmake .. -G Ninja -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-tp haswell"
+cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-tp haswell" -DCORENRN_ENABLE_MPI=OFF
 cmake --build . --parallel
 ```
 
