@@ -1,12 +1,39 @@
 # NERSC GPU hackathon (Dec 2021)
 This page summarises preparations for the hackathon on the 2nd/8th/9th/10th December 2021.
 
-The proposal we submitted listed several ideas for things we would like to work on during the hackathon, but some preparation will be needed. We should not (necessarily) expect to work on the entire NEURON+CoreNEURON+NMODL, but should aim to use CoreNEURON+NMODL with a few sets of test model data.
+We do not expect to work on the entire NEURON+CoreNEURON+NMODL chain, but instead aim to use CoreNEURON+NMODL with a few sets of test model data.
 
+# Ascent
+These are some (draft) instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
+Shared input data has been copied to `/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021`.
+```bash
+module load nvhpc/21.9
+```
+(paused because I can't login anymore)
+
+# Perlmutter
+The system-wide modules only go up to NVHPC 21.7, which has [known issues](https://forums.developer.nvidia.com/t/miscompilation-of-simple-cpu-code-with-nvc-21-7/187517) with NEURON.
+
+So far I have not managed to successfully load a Caliper module.
+```
+pip install --upgrade pip
+pip install jinja2 pytest pyyaml sympy # one-time
+salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
+export MODULEPATH=/global/cfs/cdirs/ntrain9/NVHPC/21.9/modulefiles:${MODULEPATH}
+module load cray-python cmake/3.20.5 nvhpc/21.9
+git clone --branch olupton/hackathon/benchmark git@github.com:BlueBrain/CoreNeuron.git
+cd CoreNeuron
+mkdir build
+cd build
+cmake .. -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc
+make -j 8
+```
+
+# General preparatory tasks
 - PREP: before 2nd December
 - HACK: during the hackathon
 
-# General preparatory tasks
+Tasks:
 - Everyone make sure they have accounts to access relevant machines.
 - Prepare build instructions for NERSC Perlmutter and ORNL Ascent.
 - Prepare a `hackathon_main` branch in each relevant project with lightweight CI that we can quickly iterate on during the hackathon.
