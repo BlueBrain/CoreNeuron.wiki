@@ -157,7 +157,7 @@ cd /global/homes/k/kumbhar/CoreNeuron/build/benchmark && /global/homes/k/kumbhar
 ```console
 git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git coreneuron
 cd coreneuron/
-mkdir build && cd build/
+mkdir -p build && cd build/
 
 module use /global/cfs/cdirs/ntrain9/NVHPC/21.9/modulefiles
 module use /global/cfs/cdirs/ntrain9/neuron/modules
@@ -165,7 +165,7 @@ module use /global/cfs/cdirs/ntrain9/neuron/modules
 module load cmake nvidia/21.9
 module unload cuda
 
-mkdir benchmark # fix this
+mkdir -p benchmark # fix this
 cmake .. -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" -DCORENRN_ENABLE_MPI=ON -DCMAKE_CXX_COMPILER=`which CC`
 make VERBOSE=1 -j8
 ```
