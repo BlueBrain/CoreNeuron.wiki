@@ -103,3 +103,51 @@ Need to check/fix https://github.com/BlueBrain/CoreNeuron/issues/594 in advance 
 Tasks:
 - Verify/fix https://github.com/BlueBrain/CoreNeuron/issues/594.
 - Re-measure the slowdown from using unified memory (ringtest + channel-benchmark)
+
+
+## Notes from Pramod's review
+
+
+* Using "some" of the above command I hit below error:
+
+```console
+$ cmake .. -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" -DCORENRN_ENABLE_MPI=ON
+$ make VERBOSE=1
+make[2]: Entering directory '/global/u2/k/kumbhar/CoreNeuron/build'
+[ 89%] Running nrnivmodl-core for channel-benchmark mechanisms
+cd /global/homes/k/kumbhar/CoreNeuron/build/benchmark && /global/homes/k/kumbhar/CoreNeuron/build/bin/nrnivmodl-core -b STATIC -m /global/homes/k/kumbhar/CoreNeuron/build/bin/mod2c_core -p 1 /global/cfs/cdirs/ntrain9/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark/benchmark/channels/lib/modlib
+/bin/sh: line 0: cd: /global/homes/k/kumbhar/CoreNeuron/build/benchmark: No such file or directory
+make[2]: *** [coreneuron/CMakeFiles/nrniv-core.dir/build.make:135: benchmark/x86_64/special-core] Error 1
+make[2]: Leaving directory '/global/u2/k/kumbhar/CoreNeuron/build'
+make[1]: *** [CMakeFiles/Makefile2:1196: coreneuron/CMakeFiles/nrniv-core.dir/all] Error 2
+make[1]: Leaving directory '/global/u2/k/kumbhar/CoreNeuron/build'
+make: *** [Makefile:166: all] Error 2
+```
+
+* Using `-tp haswell` doesn't work with Cray wrappers:
+
+```console
+[ 31%] Building CXX object coreneuron/CMakeFiles/coreneuron.dir/apps/main1.cpp.o
+cd /global/homes/k/kumbhar/CoreNeuron/build/coreneuron && /opt/cray/pe/craype/2.7.11/bin/CC -DCORENEURON_BUILD -DCORENEURON_CUDA_PROFILING -DCORENEURON_ENABLE_GPU -DDISABLE_HOC_EXP -DEIGEN_DONT_VECTORIZE=1 -DENABLE_SPLAYTREE_QUEUING -DHAVE_MALLOC_H -DLAYOUT=0 -DMPICH_SKIP_MPICXX=1 -DMPI_NO_CPPBIND=1 -DNRNMPI=1 -DOMPI_SKIP_MPICXX=1 -DCORENRN_USE_LEGACY_UNITS=0 -I/global/homes/k/kumbhar/CoreNeuron/coreneuron/utils/randoms -I/global/homes/k/kumbhar/CoreNeuron -I/global/homes/k/kumbhar/CoreNeuron/build/coreneuron -I/global/homes/k/kumbhar/CoreNeuron/build/include -I/global/homes/k/kumbhar/CoreNeuron/external/Random123/include -I/global/homes/k/kumbhar/CoreNeuron/external/CLI11/include -tp haswell -mp   -g  -O2 -fPIC --diag_suppress=111,550 -acc -gpu=cuda11.0,cc60,cc70,cc80 --c++14 -MD -MT coreneuron/CMakeFiles/coreneuron.dir/apps/main1.cpp.o -MF CMakeFiles/coreneuron.dir/apps/main1.cpp.o.d -o CMakeFiles/coreneuron.dir/apps/main1.cpp.o -c /global/homes/k/kumbhar/CoreNeuron/coreneuron/apps/main1.cpp
+"/global/homes/k/kumbhar/CoreNeuron/build/include/Random123/features/sse.h", line 56: catastrophic error: cannot open source file "intrin.h"
+  #include <intrin.h>
+                     ^
+
+1 catastrophic error detected in the compilation of "/global/homes/k/kumbhar/CoreNeuron/coreneuron/apps/main1.cpp".
+Compilation terminated.
+```
+
+* From old days, I remember PGI's assembly intrinsics support was half broken / not fully implemented. In order to disable intrinsics with Random123, use `-DR123_USE_SSE=0` as CXX flag i.e.:
+
+```console
+cmake .. -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" -DCORENRN_ENABLE_MPI=ON
+```
+
+* Compilation of MOD files is too slow / serial? using only `-j 1`?
+
+```console
+$ make -j8 VERBOSE=1
+[ 89%] Running nrnivmodl-core for channel-benchmark mechanisms
+cd /global/homes/k/kumbhar/CoreNeuron/build/benchmark && /global/homes/k/kumbhar/CoreNeuron/build/bin/nrnivmodl-core -b STATIC -m /global/homes/k/kumbhar/CoreNeuron/build/bin/mod2c_core -p 1 /global/cfs/cdirs/ntrain9/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark/benchmark/channels/lib/modlib
+[INFO] Running: make -j1 -f /global/u2/k/kumbhar/CoreNeuron/build/share/coreneuron/nrnivmodl_core_makefile ROOT=/global/u2/k/kumbhar/CoreNeuron/build MOD2CPP_BINARY=/global/homes/k/kumbhar/CoreNeuron/build/bin/mod2c_core MODS_PATH=x86_64/corenrn/mod2c BUILD_TYPE=STATIC NRN_PRCELLSTATE=0
+```
