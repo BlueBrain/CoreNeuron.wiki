@@ -13,19 +13,21 @@ module load nvhpc/21.9
 
 # Perlmutter
 The system-wide modules only go up to NVHPC 21.7, which has [known issues](https://forums.developer.nvidia.com/t/miscompilation-of-simple-cpu-code-with-nvc-21-7/187517) with NEURON.
-
-So far I have not managed to successfully load a Caliper module.
 ```
 pip install --upgrade pip
 pip install jinja2 pytest pyyaml sympy # one-time
 salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
+module purge
 export MODULEPATH=/global/cfs/cdirs/ntrain9/NVHPC/21.9/modulefiles:${MODULEPATH}
-module load cray-python cmake/3.20.5 nvhpc/21.9
+# Ignore an error: Error: No such environment: 'e4s'
+module load e4s/21.11-tcl caliper/2.7.0-gcc-9.3.0-mpi ninja cmake/3.20.5 nvhpc/21.9 python
+# nvc++ 21.9 refuses to use any of the CUDA versions available
+# export CUDA_HOME=$NVHPC_ROOT/cuda/11.4
 git clone --branch olupton/hackathon/benchmark git@github.com:BlueBrain/CoreNeuron.git
 cd CoreNeuron
 mkdir build
 cd build
-cmake .. -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc
+cmake .. -G Ninja -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc
 make -j 8
 ```
 
