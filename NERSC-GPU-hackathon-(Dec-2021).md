@@ -19,8 +19,7 @@ The instructions below use an installation of NVHPC 21.9 and mostly ignore the s
 `-tp haswell` is required because `nvc++` defaults to `-tp zen` on the Perlmutter nodes, which defines `__ABM__` and causes Random123 to try and include `intrin.h`, which fails.
 
 MPI is disabled because it is not clear how to get a working CMake-discoverable MPI installation.
-```
-pip install --upgrade pip
+```bash
 pip install jinja2 pytest pyyaml sympy # one-time
 salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
 module load PrgEnv-gnu # avoid PrgEnv-nvidia, which contains an older NVHPC
