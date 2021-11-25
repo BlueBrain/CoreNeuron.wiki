@@ -30,8 +30,8 @@ module use /global/cfs/cdirs/ntrain9/NVHPC/21.9/modulefiles
 # Hacky way of finding versions of caliper and ninja
 module use /global/common/software/spackecp/perlmutter/e4s-21.11/modules/tcl/cray-sles15-zen2
 module load caliper/2.7.0-gcc-9.3.0-mpi ninja cmake/3.20.5 nvhpc-nompi/21.9 python openmpi
-# nvc++ 21.9 refuses to use any of the CUDA versions available
-# export CUDA_HOME=$NVHPC_ROOT/cuda/11.4
+# If we want to try and use CUDA 11.4 instead of 11.0
+export CUDA_HOME=$NVHPC/Linux_x86_64/21.9/cuda/11.4
 git clone --branch olupton/hackathon/benchmark git@github.com:BlueBrain/CoreNeuron.git
 cd CoreNeuron
 mkdir build
