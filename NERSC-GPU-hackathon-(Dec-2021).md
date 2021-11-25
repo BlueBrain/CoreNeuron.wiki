@@ -151,3 +151,49 @@ $ make -j8 VERBOSE=1
 cd /global/homes/k/kumbhar/CoreNeuron/build/benchmark && /global/homes/k/kumbhar/CoreNeuron/build/bin/nrnivmodl-core -b STATIC -m /global/homes/k/kumbhar/CoreNeuron/build/bin/mod2c_core -p 1 /global/cfs/cdirs/ntrain9/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark/benchmark/channels/lib/modlib
 [INFO] Running: make -j1 -f /global/u2/k/kumbhar/CoreNeuron/build/share/coreneuron/nrnivmodl_core_makefile ROOT=/global/u2/k/kumbhar/CoreNeuron/build MOD2CPP_BINARY=/global/homes/k/kumbhar/CoreNeuron/build/bin/mod2c_core MODS_PATH=x86_64/corenrn/mod2c BUILD_TYPE=STATIC NRN_PRCELLSTATE=0
 ```
+
+#### Building with MPI
+
+```console
+git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git coreneuron
+cd coreneuron/
+mkdir build && cd build/
+
+module use /global/cfs/cdirs/ntrain9/NVHPC/21.9/modulefiles
+module use /global/cfs/cdirs/ntrain9/neuron/modules
+
+module load cmake nvidia/21.9
+module unload cuda
+
+mkdir benchmark # fix this
+cmake .. -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" -DCORENRN_ENABLE_MPI=ON -DCMAKE_CXX_COMPILER=`which CC`
+make VERBOSE=1 -j8
+```
+
+And run MPI test job:
+
+```console
+salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
+
+OMP_NUM_THREADS=1 srun -n 4 benchmark/x86_64/special-core -e 1 -d ../tests/integration/ring --mpi --gpu
+
+ Duke, Yale, and the BlueBrain Project -- Copyright 1984-2020
+ Version : 1.0 560cc3f (2021-11-25 19:32:45 +0100)
+
+ Additional mechanisms from files
+ Ca.mod CaDynamics_DC0.mod CaDynamics_E2.mod Ca_HVA.mod Ca_HVA2.mod Ca_LVAst.mod CoreConfig.mod Ih.mod Im.mod K_Pst.mod K_Tst.mod KdShu2007.mod NaTa_t.mod NaTg.mod NaTs2_t.mod Nap_Et2.mod ProbAMPANMDA_EMS.mod ProbGABAAB_EMS.mod ProfileHelper.mod SK_E2.mod SKv3_1.mod TTXDynamicsSwitch.mod VecStim.mod cacumm.mod cacummb.mod cagk.mod cal2.mod can2.mod cat.mod exp2syn.mod expsyn.mod gap.mod h.mod halfgap.mod hh.mod kadist.mod kaprox.mod kca.mod kd.mod kd2.mod kdb.mod kdrbca1.mod kdrca1.mod km.mod kmb.mod na3n.mod naxn.mod netstim.mod netstim_inhpoisson.mod new_calcium_channels.mod passive.mod pattern.mod stim.mod svclmp.mod
+
+ num_mpi=4
+ num_omp_thread=1
+
+ Info : 4 GPUs shared by 4 ranks per node
+ Memory (MBs) :             After mk_mech : Max 214.3320, Min 211.7383, Avg 213.5439
+ Memory (MBs) :            After MPI_Init : Max 214.6797, Min 211.7383, Avg 213.7158
+ Memory (MBs) :          Before nrn_setup : Max 214.7656, Min 212.2188, Avg 213.9590
+ WARNING : GPU execution requires --cell-permute type 1 or 2. Setting it to 1.
+...
+```
+
+Some other notes:
+* pip install or other dependencies, install in common folder
+* during development, just use simple ring test (for quick iteration)
