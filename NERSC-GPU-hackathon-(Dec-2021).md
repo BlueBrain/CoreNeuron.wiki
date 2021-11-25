@@ -197,3 +197,4 @@ OMP_NUM_THREADS=1 srun -n 4 benchmark/x86_64/special-core -e 1 -d ../tests/integ
 Some other notes:
 * pip install or other dependencies, install in common folder
 * during development, just use simple ring test (for quick iteration)
+* install nmodl master into project space `$CFS/ntrain9/neuron` so that mentors or other people can just use standard version for profiling or other non-codegen related tasks.
