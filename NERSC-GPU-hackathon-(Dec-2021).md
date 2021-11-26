@@ -18,19 +18,19 @@ We have manually inserted an installation of NVHPC 21.9 into the Cray setup.
 
 `-tp haswell` or `-DR123_USE_SSE=0` is required because `nvc++` defaults to `-tp zen` on the Perlmutter nodes, which defines `__ABM__` and causes Random123 to try and include `intrin.h`, which fails.
 ```bash
-pip install jinja2 pytest pyyaml sympy # one-time
-git clone --branch olupton/hackathon/benchmark git@github.com:BlueBrain/CoreNeuron.git
+git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git
 cd CoreNeuron && mkdir -p build && cd build
 salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
 # Hand-crafted modules for cuda 11.4 (from nvhpc/21.9) and PrgEnv-nvidia for nvhpc 21.9
 module use /global/cfs/cdirs/ntrain9/neuron/modules
-# Spack-generated modules for dependencies (caliper and ninja)
+# Spack-generated modules for dependencies (caliper, ninja, py-*)
 module use /global/cfs/cdirs/ntrain9/neuron/spack_modules/cray-sles15-zen2
 # Prefer CUDA 11.4 from NVHPC/21.9
 module swap cuda cuda/11.4.1
-module load cmake nvidia/21.9 python caliper ninja
+module load cmake nvidia/21.9 python caliper ninja py-pytest py-pyyaml py-jinja2 py-sympy
 cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON  -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" -DCMAKE_CXX_COMPILER=CC -DCMAKE_CUDA_ARCHITECTURES=80
 cmake --build . --parallel
+ctest --output-on-failure -j 16
 ```
 
 # General preparatory tasks
@@ -190,6 +190,5 @@ OMP_NUM_THREADS=1 srun -n 4 benchmark/x86_64/special-core -e 1 -d ../tests/integ
 ```
 
 Some other notes:
-* pip install or other dependencies, install in common folder
 * during development, just use simple ring test (for quick iteration)
 * install nmodl master into project space `$CFS/ntrain9/neuron` so that mentors or other people can just use standard version for profiling or other non-codegen related tasks.
