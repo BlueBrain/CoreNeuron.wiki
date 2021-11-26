@@ -16,6 +16,8 @@ The system-wide modules only go up to NVHPC 21.7, which has [known issues](https
 
 We have manually inserted an installation of NVHPC 21.9 into the Cray setup.
 
+Note that NVHPC 21.9 is configured to use the system GCC 7.5 standard library, while we have built some other dependencies with GCC 9.2. This seems to be "close enough".
+
 `-tp haswell` or `-DR123_USE_SSE=0` is required because `nvc++` defaults to `-tp zen` on the Perlmutter nodes, which defines `__ABM__` and causes Random123 to try and include `intrin.h`, which fails.
 ```bash
 git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git
@@ -32,6 +34,12 @@ cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON  -DCORENRN_ENABLE_GPU=ON
 cmake --build . --parallel
 ctest --output-on-failure -j 16
 ```
+alternatively, if you are not working on the code generation and do not need to build NMODL, you can add
+```
+-DCORENRN_NMODL_DIR=/global/cfs/cdirs/ntrain9/neuron/spack/cray-sles15-zen2/gcc-9.3.0/nmodl-0.3.0.20111126-m2kos252sgvxkq7
+xltv5w35e4irae7gj
+```
+to the CMake command (you can also drop the `py-*` modules).
 
 # General preparatory tasks
 - PREP: before 2nd December
