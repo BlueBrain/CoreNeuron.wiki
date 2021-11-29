@@ -62,12 +62,13 @@ If you are working on the NMODL code generation, avoid `-DCORENRN_NMODL_DIR=..` 
 
 #### Running on interactive session
 
+If you haven't allocated a session
+
 ```console
-# if you haven't allocated a session
 salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 2 --account=ntrain9_g
 ```
 
-Note that we are setting `NVCOMPILER_ACC_SYNCHRONOUS=1` below so that we get correct timings for individual kernels. Otherwise kernel timings are incorrect due to async launches.
+Note that we are setting `NVCOMPILER_ACC_SYNCHRONOUS=1` below so that we get correct timings for individual kernels. Otherwise kernel timings are incorrect due to async launch.
 
 * Run simple ringtest, not a compute intensive test, just for functionality check:### 
 
@@ -261,16 +262,16 @@ main                                         40.376340     40.378758     40.3775
   load-model                                 21.857876     21.860913     21.859395 53.812170
 ```
 
-# General preparatory tasks
-- PREP: before 2nd December
-- HACK: during the hackathon
+## Preparatory Tasks
 
 Tasks:
 - Prepare build instructions for ORNL Ascent.
-- Prepare common profiling/benchmarking scripts and input data so we're all on the same page.
-  - `ringtest` input 
+- Prepare common profiling/benchmarking scripts
 
-# OpenMP migration
+## Hackathon Tasks
+  
+### OpenMP migration
+
 We should aim to work directly with CoreNEURON, possibly with some standalone examples to help illustrate different design choices/decisions.
 
 The overall tasks will include:
