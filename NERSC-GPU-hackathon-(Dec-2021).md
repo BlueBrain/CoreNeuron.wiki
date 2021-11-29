@@ -1,45 +1,64 @@
 # NERSC GPU hackathon (Dec 2021)
+
 This page summarises preparations for the hackathon on the 2nd/8th/9th/10th December 2021.
+We will use CoreNEURON+NMODL with a few sets of test model data.
 
-We do not expect to work on the entire NEURON+CoreNEURON+NMODL chain, but instead aim to use CoreNEURON+NMODL with a few sets of test model data.
-
-# Ascent
-These are some (draft) instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
+## Ascent ⚠️ 
+These are WIP instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
 Shared input data has been copied to `/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021`.
 ```bash
 module load nvhpc/21.9
 ```
-(paused because I can't login anymore)
 
-# Perlmutter
-The system-wide modules only go up to NVHPC 21.7, which has [known issues](https://forums.developer.nvidia.com/t/miscompilation-of-simple-cpu-code-with-nvc-21-7/187517) with NEURON.
+> Incomplete because there were access issues.
 
-We have manually inserted an installation of NVHPC 21.9 into the Cray setup.
 
-Note that NVHPC 21.9 is configured to use the system GCC 7.5 standard library, while we have built some other dependencies with GCC 9.2. This seems to be "close enough".
+## Perlmutter
 
-`-tp haswell` or `-DR123_USE_SSE=0` is required because `nvc++` defaults to `-tp zen` on the Perlmutter nodes, which defines `__ABM__` and causes Random123 to try and include `intrin.h`, which fails.
+* The system-wide modules only go up to NVHPC 21.7, which has [known issues](https://forums.developer.nvidia.com/t/miscompilation-of-simple-cpu-code-with-nvc-21-7/187517) with NEURON.
+We have ourselves inserted an installation of NVHPC 21.9 (module `nvidia/21.9`) into the Cray Programming Environment setup.
+* Note that NVHPC 21.9 is configured to use the system GCC 7.5 standard library, while we have built some other dependencies with GCC 9.2. This seems to be "close enough".
+* `-tp haswell` or `-DR123_USE_SSE=0` is required because `nvc++` defaults to `-tp zen` on the Perlmutter nodes, which defines `__ABM__` and causes Random123 to try and include `intrin.h`, which fails.
+
 ```bash
-git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git
+
+# clone repository
+git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
 cd CoreNeuron && mkdir -p build && cd build
+
+# allocate node
 salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
-# Hand-crafted modules for cuda 11.4 (from nvhpc/21.9) and PrgEnv-nvidia for nvhpc 21.9
+
+# Use our own hand-crafted modules for cuda 11.4 (from nvhpc/21.9) and PrgEnv-nvidia for nvhpc 21.9
 module use /global/cfs/cdirs/ntrain9/neuron/modules
-# Spack-generated modules for dependencies (caliper, ninja, py-*)
+# Also, spack-generated modules for dependencies (caliper, ninja, py-*)
 module use /global/cfs/cdirs/ntrain9/neuron/spack_modules/cray-sles15-zen2
-# Prefer CUDA 11.4 from NVHPC/21.9
+
+# Load modules: prefer CUDA 11.4 from NVHPC/21.9
 module swap cuda cuda/11.4.1
 module load cmake nvidia/21.9 python caliper ninja py-pytest py-pyyaml py-jinja2 py-sympy
-cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON  -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCORENRN_NMODL_FLAGS="sympy --analytic" -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" -DCMAKE_CXX_COMPILER=CC -DCMAKE_CUDA_ARCHITECTURES=80
+
+# Build CoreNEURON
+cmake .. -G Ninja \
+  -DCORENRN_ENABLE_CALIPER_PROFILING=ON  \
+  -DCORENRN_ENABLE_GPU=ON \
+  -DCORENRN_ENABLE_NMODL=ON \
+  -DCORENRN_NMODL_FLAGS="sympy --analytic" \
+  -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 \
+  -DCMAKE_INSTALL_PREFIX=../install \
+  -DCMAKE_CUDA_COMPILER=nvcc \
+  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" \
+  -DCMAKE_CXX_COMPILER=CC \
+  -DCMAKE_CUDA_ARCHITECTURES=80 \
+  -DCORENRN_NMODL_DIR=/global/cfs/cdirs/ntrain9/neuron/spack/cray-sles15-zen2/gcc-9.3.0/nmodl-0.3.0.20111126-m2kos252sgvxkq7
+xltv5w35e4irae7gj
+
 cmake --build . --parallel
 ctest --output-on-failure -j 16
 ```
-alternatively, if you are not working on the code generation and do not need to build NMODL, you can add
-```
--DCORENRN_NMODL_DIR=/global/cfs/cdirs/ntrain9/neuron/spack/cray-sles15-zen2/gcc-9.3.0/nmodl-0.3.0.20111126-m2kos252sgvxkq7
-xltv5w35e4irae7gj
-```
-to the CMake command (you can also drop the `py-*` modules).
+
+> If you are working on the code generation, you can avoid -DCORENRN_NMODL_DIR=.. option
+
 
 # General preparatory tasks
 - PREP: before 2nd December
