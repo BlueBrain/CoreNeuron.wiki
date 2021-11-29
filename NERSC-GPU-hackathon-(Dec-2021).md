@@ -46,9 +46,7 @@ to the CMake command (you can also drop the `py-*` modules).
 - HACK: during the hackathon
 
 Tasks:
-- Everyone make sure they have accounts to access relevant machines.
-- Prepare build instructions for NERSC Perlmutter and ORNL Ascent.
-- Prepare a `hackathon_main` branch in each relevant project with lightweight CI that we can quickly iterate on during the hackathon.
+- Prepare build instructions for ORNL Ascent.
 - Prepare common profiling/benchmarking scripts and input data so we're all on the same page.
   - `ringtest` input 
 
