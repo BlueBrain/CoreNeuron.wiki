@@ -7,7 +7,14 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 These are WIP instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
 Shared input data has been copied to `/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021`.
 ```bash
-module load nvhpc/21.9
+module load nvhpc/21.9 python cmake
+module swap cuda/10.1.243 cuda/11.2.0
+```
+
+```bash
+# clone repository
+git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
+cd CoreNeuron && mkdir -p build && cd build
 ```
 
 > Incomplete because there were access issues.
@@ -23,7 +30,6 @@ We have ourselves inserted an installation of NVHPC 21.9 (module `nvidia/21.9`) 
 * `-tp haswell` or `-DR123_USE_SSE=0` is required because `nvc++` defaults to `-tp zen` on the Perlmutter nodes, which defines `__ABM__` and causes Random123 to try and include `intrin.h`, which fails.
 
 ```bash
-
 # clone repository
 git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
 cd CoreNeuron && mkdir -p build && cd build
