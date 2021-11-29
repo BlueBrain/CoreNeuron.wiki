@@ -13,16 +13,21 @@ module swap cuda/10.1.243 cuda/11.2.0
 
 We now need to tell **nvhpc** to use a more modern gcc than the basic one that is 4.8.2.
 ```bash
-makelocalrc /sw/ascent/nvhpc_sdk/rhel7/Linux_ppc64le/21.9/compilers/bin/ -gcc /sw/ascent/gcc/11.2.0/bin/gcc -gpp /sw/ascent/gcc/11.2.0/bin/g++ -g77 /sw/ascent/gcc/11.2.0/bin/gfortran -x -d ~/pgi
-export NVLOCALRC=$HOME/pgi/localrc
+export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
+```
+
+Allocate a node
+```bash
+bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpumps" -Is $SHELL
 ```
 
 ```bash
 # clone repository
 git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
 cd CoreNeuron && mkdir -p build && cd build
-cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70
-cmake --build . --parallel
+jsrun -n 1 cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70
+jsrun -n 1 cmake --build . --parallel
+jsrun -n 1 ctest .
 ```
 
 > Incomplete because there were access issues.
