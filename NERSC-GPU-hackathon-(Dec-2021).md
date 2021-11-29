@@ -50,8 +50,7 @@ cmake .. -G Ninja \
   -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" \
   -DCMAKE_CXX_COMPILER=CC \
   -DCMAKE_CUDA_ARCHITECTURES=80 \
-  -DCORENRN_NMODL_DIR=/global/cfs/cdirs/ntrain9/neuron/spack/cray-sles15-zen2/gcc-9.3.0/nmodl-0.3.0.20111126-m2kos252sgvxkq7
-xltv5w35e4irae7gj
+  -DCORENRN_NMODL_DIR=/global/cfs/cdirs/ntrain9/neuron/spack/cray-sles15-zen2/gcc-9.3.0/nmodl-0.3.0.20111126-m2kos252sgvxkq7xltv5w35e4irae7gj
 
 cmake --build . --parallel
 ctest --output-on-failure -j 16
