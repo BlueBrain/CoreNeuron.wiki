@@ -25,7 +25,7 @@ cmake --build . --parallel
 
 ### Running
 
-As $HOME is not writable, create your own directory into the project directory:
+As **$HOME** is not writable, create your own directory into the project directory:
 
 ```bash
 mkdir -p /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/users/$USER
@@ -49,7 +49,7 @@ module swap cuda/10.1.243 cuda/10.2.89
 * Run test on the GPU:
 
 ```bash
-jsrun -g 6 -n 1 /ccsopen/home/kumbhar/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
+jsrun --gpu_per_rs 6 -n 1 /ccsopen/home/kumbhar/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
 ```
 
 > TODO : complete instructions for running channel benchmark - like for Perlmutter - see below.
