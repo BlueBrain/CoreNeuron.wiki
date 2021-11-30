@@ -8,6 +8,9 @@ These are WIP instructions to build + run on Ascent (`login1.ascent.olcf.ornl.go
 Shared input data has been copied to `/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021`.
 ```bash
 module load nvhpc/21.9 python cmake
+module swap cuda/10.1.243 cuda/11.2.0
+export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
+export PATH=/sw/ascent/gcc/8.1.0/bin:$PATH
 ```
 
 Allocate a node
@@ -19,11 +22,7 @@ bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpumps" -Is $SHELL
 # clone repository
 git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
 cd CoreNeuron && mkdir -p build && cd build
-cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70
-module swap cuda/10.1.243 cuda/11.2.0
-cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70
-cmake --build . --parallel
-export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
+cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=$OLCF_NVHPC_ROOT/cuda/11.4/bin/nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70
 cmake --build . --parallel
 ctest .
 ```
