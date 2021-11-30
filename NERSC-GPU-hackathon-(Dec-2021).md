@@ -3,31 +3,58 @@
 This page summarises preparations for the hackathon on the 2nd/8th/9th/10th December 2021.
 We will use CoreNEURON+NMODL with a few sets of test model data.
 
-## Ascent ⚠️ 
-These are WIP instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
-Shared input data has been copied to `/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021`.
+## Ascent
+
+These are instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
+
 ```bash
 module load nvhpc/21.9 python cmake
-module swap cuda/10.1.243 cuda/11.2.0
+module swap cuda/10.1.243 cuda/10.2.89
 export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
-export PATH=/sw/ascent/gcc/8.1.0/bin:$PATH
-```
-
-Allocate a node
-```bash
-bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpumps" -Is $SHELL
+export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
 ```
 
 ```bash
 # clone repository
+cd $HOME
 git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
 cd CoreNeuron && mkdir -p build && cd build
-cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install -DCMAKE_CUDA_COMPILER=$OLCF_NVHPC_ROOT/cuda/11.4/bin/nvcc -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70
+cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc
 cmake --build . --parallel
-ctest .
 ```
 
-> Incomplete because there were access issues.
+### Running
+
+As $HOME is not writable, create your own directory into the project directory:
+
+```bash
+mkdir -p /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/users/$USER
+cd /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/users/$USER
+```
+
+Now rub a tiny, functional test on the GPU:
+
+* Allocate a node
+```bash
+bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpumps" -Is $SHELL
+```
+
+* Make sure to load necessary modules:
+
+```bash
+module load nvhpc/21.9 python cmake
+module swap cuda/10.1.243 cuda/10.2.89
+```
+
+* Run test on the GPU:
+
+```bash
+jsrun -g 6 -n 1 /ccsopen/home/kumbhar/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
+```
+
+> TODO : complete instructions for running channel benchmark - like for Perlmutter - see below.
+> Shared input data has been copied to `/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021`.
+
 
 
 ## Perlmutter
