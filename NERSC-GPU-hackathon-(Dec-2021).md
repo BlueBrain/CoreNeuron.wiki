@@ -59,7 +59,7 @@ jsrun --gpu_per_rs 6 -n 1 $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -
 
 ## Perlmutter
 
-#### Building
+### Building
 
 * The system-wide modules only go up to NVHPC 21.7, which has [known issues](https://forums.developer.nvidia.com/t/miscompilation-of-simple-cpu-code-with-nvc-21-7/187517) with NEURON.
 We have ourselves inserted an installation of NVHPC 21.9 (module `nvidia/21.9`) into the Cray Programming Environment setup.
@@ -103,7 +103,7 @@ ctest --output-on-failure -j 16
 
 If you are working on the NMODL code generation, avoid `-DCORENRN_NMODL_DIR=..` option or provide your own install directory `-DCORENRN_NMODL_DIR=..`.
 
-#### Running on interactive session
+### Running on interactive session
 
 If you haven't allocated a session
 
@@ -113,7 +113,7 @@ salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 2 --a
 
 Note that we are setting `NVCOMPILER_ACC_SYNCHRONOUS=1` below so that we get correct timings for individual kernels. Otherwise kernel timings are incorrect due to async launch.
 
-* Run simple ringtest, not a compute intensive test, just for functionality check:### 
+#### Run simple ringtest, not a compute intensive test, just for functionality check:### 
 
 ```
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 CALI_CONFIG=runtime-report,calc.inclusive srun -n 2 benchmark/x86_64/special-core -e 1 --datpath=../tests/integration/ring --mpi --gpu --cell-permute=2
@@ -132,7 +132,7 @@ NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 CALI_CONFIG=runtime-report,calc.i
 
 ```
 
-* Run a channel-benchmark test
+#### Run a channel-benchmark test
 
 ```
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 CALI_CONFIG=runtime-report,calc.inclusive \
@@ -303,6 +303,15 @@ main                                         40.376340     40.378758     40.3775
     cur-pas                                   0.000034      0.000034      0.000034  0.000084
     update-net-receive-buf                    0.000021      0.000023      0.000022  0.000054
   load-model                                 21.857876     21.860913     21.859395 53.812170
+```
+
+#### Produce an NSight Systems profile
+To produce a useful profile with NSight Systems we need to configure Caliper to emit NVTX markers (`CALI_CONFIG=nvtx`) and tell NSight Systems to record regions with names that are not registered strings (`NSYS_NVTX_PROFILER_REGISTER_ONLY=0`).
+To avoid profiling model initialisation and setup, you may want to only record the actual simulation (`--capture-range=nvtx --nvtx-capture=simulation`).
+Additionally, NSight Systems seems to have trouble profiling multiple OpenMP host threads launching GPU kernels at once, so you may want to disable that (`OMP_NUM_THREADS=1`).
+Taken together, an example prefix could be:
+```bash
+CALI_CONFIG=nvtx OMP_NUM_THREADS=1 nsys profile --env-var NSYS_NVTX_PROFILER_REGISTER_ONLY=0 --cuda-um-gpu-page-faults=true --cuda-um-cpu-page-faults=true --trace=cuda,nvtx,openacc,openmp --capture-range=nvtx --nvtx-capture=simulation ./x86_64/special-core ...
 ```
 
 ## Preparatory Tasks
