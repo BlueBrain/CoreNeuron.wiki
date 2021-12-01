@@ -22,6 +22,11 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
   - [ ] Alex: Should we automatically disable Interviews on the Cray systems and IBM Power systems by detection via CMake?
 - [ ] Alex: Check if there is any improvement needed for building from source on Hackathon systems.
   
+### OpenMP migration of CoreNEURON NrnThread / model data transfer
+- [ ] Nico: Make usage of OpenACC API's (`acc_memcpy_to_device` and `acc_copyin`) portable for OpenMP as well as OpenACC
+- [ ] Nico: Test first ringtest and then channel-benchmark for the correctness of the migration
+
+
 ### OpenMP migration
 
 The overall tasks will include:
