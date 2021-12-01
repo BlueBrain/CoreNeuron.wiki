@@ -133,7 +133,7 @@ module swap cuda/10.1.243 cuda/10.2.89
 OMP_NUM_THREADS=1 jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
 ```
 
-* Run a channel-benchmark test :construction: (not working because the input data is little endian ?)
+* Run a channel-benchmark test :construction: ⚠️ (not working)
 
 ```bash
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 
