@@ -127,16 +127,20 @@ module load nvhpc/21.9 python cmake
 module swap cuda/10.1.243 cuda/10.2.89
 ```
 
-* Run test on the GPU:
+* Run simple function test on the GPU:
 
 ```bash
-jsrun --gpu_per_rs 6 -n 1 $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
+OMP_NUM_THREADS=1 jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
 ```
 
-> TODO : complete instructions for running channel benchmark - like for Perlmutter - see below.
-> Shared input data has been copied to `/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021`.
+* Run a channel-benchmark test :construction: (not working because the input data is little endian ?)
 
-
+```bash
+NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 
+  jsrun --gpu_per_rs 2 -n 2 $HOME/CoreNeuron/build/bin/ppc64le/special-core \
+  --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1320-cells-2-ranks/ \
+  --mpi --gpu --cell-permute=2 --tstop=100
+```
 
 ## Perlmutter
 
