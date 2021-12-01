@@ -42,6 +42,13 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Ioannis + Christos: Would benefit from special memory types usage?
 - [ ] Ioannis + Christos: Look into algorithmic improvements to expose more parallelism (if suitable)
 
+### NMODL Code Generation & OpenMP Migration
+
+- [ ] Olli - Update codegen backend to emit OpenMP constructs with OpenACC (ongoing)
+- [ ] Omar - Review code generation backend implementation https://github.com/BlueBrain/nmodl/pull/780
+- [ ] Olli + Omar - Review with the mentors performance aspects (e.g. `present` vs `map` aspects)
+
+
 ### OpenMP migration
 
 The overall tasks will include:
@@ -76,6 +83,14 @@ See also:
 - In June (‘21) Ioannis and Christos looked a bit at OpenACC/OpenMP interoperability, see e.g. https://forums.developer.nvidia.com/t/openacc-and-openmp-data-interoperability/181866.
 
 
+### Eigen Compatibility Issues
+
+- [ ] Pramod: Discuss compiler bug / error with NVIDIA colleague (Brent): https://forums.developer.nvidia.com/t/enabling-openmp-offload-breaks-openacc-code/196643/6
+
+### Portable wheels 
+
+- [ ] Pramod: Prepare a slide describing the goals - what currently we do and what we would like to do?
+- [ ] Pramod: Organise / plan a discussion with a / few nvidia compiler engineers. Central question is - ABI compatibility across different CUDA + OpenMP + OpenACC runtimes/compilers.
 
 ### Unified memory performance : optional / low-priority 
 
