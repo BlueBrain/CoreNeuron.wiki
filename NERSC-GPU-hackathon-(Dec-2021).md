@@ -34,7 +34,9 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Omar: Anything to discuss / ask to mentors about Random123 portability on different gpus?
 
 ### Hines Solver Analysis and Optimisation
-- [ ] Ioannis + Christos: Profiling of a realistic model and analyse different performance metrics with mentors
+- [ ] Add an option in CoreNEURON that only executes Hines solver ?
+- [ ] Find out a way to dynamically set a good number for the `nwarp` variable (used to distribute the cells)
+- [ ] Ioannis + Christos: Profiling of a realistic model and analyse different performance metrics with mentors to understand the limitations.
 - [ ] Ioannis + Christos: With current algorithm, investigate possible performance improvement opportunities
 - [ ] Ioannis + Christos: Performance comparison of OpenACC vs OpenMP vs CUDA implementation
 - [ ] Ioannis + Christos: Would benefit from special memory types usage?
@@ -73,27 +75,13 @@ In both cases, make sure there is an easy way to check correctness (i.e. referen
 See also:
 - In June (‘21) Ioannis and Christos looked a bit at OpenACC/OpenMP interoperability, see e.g. https://forums.developer.nvidia.com/t/openacc-and-openmp-data-interoperability/181866.
 
-# GPU execution of Hines solver
-There are two things we can hope to get out of the hackathon here:
-- Understanding the performance metrics that we already have, and/or collecting new/better metrics to understand the limitations.
-- Implementation of a faster solver for GPU.
 
-Ioannis/Christos collected some fresh data with NSight Compute, but that has not been analysed yet.
 
-Tasks
-- Fully understand the permutations and data arrangement for Hines solver [PREP]
-- Few clear slides about the permutations and current approach
-- Check if the exporting data for mini-app would be helpful [PREP]
-- Another approach is, add an option in CoreNEURON that only executes Hines solver [PREP]
-- Find out a way to dynamically set a good number for the `nwarp` variable (used to distribute the cells) [HACK]
-- Explore ways that we can increase the parallelization of the algorithm (execute multiple levels from a single warp?) [HACK]
+### Unified memory performance : optional / low-priority 
 
-# Unified memory performance (optional / lowest priority)
-Need to check/fix https://github.com/BlueBrain/CoreNeuron/issues/594 in advance of the hackathon.
-
-Tasks:
-- Verify/fix https://github.com/BlueBrain/CoreNeuron/issues/594.
-- Re-measure the slowdown from using unified memory (ringtest + channel-benchmark)
+- [ ] First, check/fix https://github.com/BlueBrain/CoreNeuron/issues/594
+- [ ] Re-measure the slowdown from using unified memory (ringtest + channel-benchmark)
+- [ ] Identify which data structures are causing the slowdown. How to identify this easily with the tools?
 
 
 ## Ascent
