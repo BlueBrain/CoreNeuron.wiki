@@ -10,6 +10,8 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
 - [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 - [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
+- [ ] Omar    - List of all OpenACC directives and APIs used in the CoreNEURON + NMODL. See https://github.com/neuronsimulator/gpuhackathon/blob/main/overview.md
+
  
 - [ ] First Day Presentation 
   - [ ] Pramod + Olli: 3 min Introduction
@@ -25,7 +27,8 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Alex: Check if there is any improvement needed for building from source on Hackathon systems.
   
 ### OpenMP migration of CoreNEURON NrnThread / model data transfer
-- [ ] Nico: Make usage of OpenACC API's (`acc_memcpy_to_device` and `acc_copyin`) portable for OpenMP as well as OpenACC
+- [ ] Nico: Make usage of OpenACC API's (`acc_memcpy_to_device` and `acc_copyin`) portable for OpenMP as well as OpenACC.
+      In short https://github.com/BlueBrain/CoreNeuron/blob/master/coreneuron/gpu/nrn_acc_manager.cpp should become OpenACC as well as OpenMP.
 - [ ] Nico: Test first ringtest and then channel-benchmark for the correctness of the migration
 
 ### Random123 and OpenMP portability
