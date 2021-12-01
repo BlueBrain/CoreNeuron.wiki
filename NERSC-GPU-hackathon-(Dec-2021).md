@@ -10,16 +10,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 - [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
 - [ ] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
-   ```
-   $ $HOME/CoreNeuron/build/bin/ppc64le/special-core   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1320-cells-2-ranks/
-
-   Duke, Yale, and the BlueBrain Project -- Copyright 1984-2020
-   ...
-   Memory (MBs) :          Before nrn_setup : Max 193.3750, Min 193.3750, Avg 193.3750
-   ...
-   /ccsopen/home/kumbhar/CoreNeuron/coreneuron/io/nrn_filehandler.cpp:65: Assertion 'n_scan == 1' failed.
-   ```
-
+ 
 - [ ] First Day Presentation 
   - [ ] Pramod + Olli: 3 min Introduction
   - [ ] Ioannis + Christos: Solver introduction to mentors
@@ -36,6 +27,11 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 ### OpenMP migration of CoreNEURON NrnThread / model data transfer
 - [ ] Nico: Make usage of OpenACC API's (`acc_memcpy_to_device` and `acc_copyin`) portable for OpenMP as well as OpenACC
 - [ ] Nico: Test first ringtest and then channel-benchmark for the correctness of the migration
+
+### Random123 and OpenMP portability
+- [ ] Omar: Add OpenMP offload example like https://bbpcode.epfl.ch/reps/user/kumbhar/cunrnran123/tree/mainacc.c (still using CUDA Random123)
+- [ ] Omar: Trying Random123 directly in OpenMP offload regions
+- [ ] Omar: Anything to discuss / ask to mentors about Random123 portability on different gpus?
 
 
 ### OpenMP migration
