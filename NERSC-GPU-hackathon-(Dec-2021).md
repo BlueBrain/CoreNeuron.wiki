@@ -316,9 +316,15 @@ CALI_CONFIG=nvtx OMP_NUM_THREADS=1 nsys profile --env-var NSYS_NVTX_PROFILER_REG
 
 ## Preparatory Tasks
 
-Tasks:
-- Prepare build instructions for ORNL Ascent.
-- Prepare common profiling/benchmarking scripts
+
+- [ ] Pramod  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?)
+- [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC)
+- [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
+- [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
+- [ ] First Day Presentation 
+  - [ ] Pramod + Olli: 3 min Introduction
+  - [ ] Ioannis + Christos: Solver introduction to mentors
+  - [ ] Omar + Olli: Compute loop + DSL code generation introduction to mentors
 
 ## Hackathon Tasks
   
