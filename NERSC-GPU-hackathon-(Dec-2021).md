@@ -368,7 +368,9 @@ Tasks
 - Fully understand the permutations and data arrangement for Hines solver [PREP]
 - Few clear slides about the permutations and current approach
 - Check if the exporting data for mini-app would be helpful [PREP]
-- Another approach is, add an option in CoreNEURON that only executes Hines solver
+- Another approach is, add an option in CoreNEURON that only executes Hines solver [PREP]
+- Find out a way to dynamically set a good number for the `nwarp` variable (used to distribute the cells) [HACK]
+- Explore ways that we can increase the parallelization of the algorithm (execute multiple levels from a single warp?) [HACK]
 
 # Unified memory performance (optional / lowest priority)
 Need to check/fix https://github.com/BlueBrain/CoreNeuron/issues/594 in advance of the hackathon.
