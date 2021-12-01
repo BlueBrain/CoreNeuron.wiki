@@ -33,6 +33,12 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Omar: Trying Random123 directly in OpenMP offload regions
 - [ ] Omar: Anything to discuss / ask to mentors about Random123 portability on different gpus?
 
+### Hines Solver Analysis and Optimisation
+- [ ] Ioannis + Christos: Profiling of a realistic model and analyse different performance metrics with mentors
+- [ ] Ioannis + Christos: With current algorithm, investigate possible performance improvement opportunities
+- [ ] Ioannis + Christos: Performance comparison of OpenACC vs OpenMP vs CUDA implementation
+- [ ] Ioannis + Christos: Would benefit from special memory types usage?
+- [ ] Ioannis + Christos: Look into algorithmic improvements to expose more parallelism (if suitable)
 
 ### OpenMP migration
 
@@ -88,7 +94,6 @@ Need to check/fix https://github.com/BlueBrain/CoreNeuron/issues/594 in advance 
 Tasks:
 - Verify/fix https://github.com/BlueBrain/CoreNeuron/issues/594.
 - Re-measure the slowdown from using unified memory (ringtest + channel-benchmark)
-
 
 
 ## Ascent
