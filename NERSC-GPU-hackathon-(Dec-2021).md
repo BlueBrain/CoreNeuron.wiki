@@ -7,9 +7,9 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 
 - [ ] Pramod  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?)
 - [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC)
+- [ ] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
 - [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 - [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
-- [ ] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
  
 - [ ] First Day Presentation 
   - [ ] Pramod + Olli: 3 min Introduction
