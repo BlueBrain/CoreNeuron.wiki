@@ -8,7 +8,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 
 ## Preparatory Tasks
 
-- [ ] Olli    - Install Caliper and Ninja on Ascent (Jinja2, PyYAML, pytest, sympy available via `python` module)
+- [ ] Olli    - Install Caliper, Ninja, NMODL and NMODL's Python dependencies on Ascent.
 - [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC), Blocked due to access issue
 - [x] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
 - [x] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
