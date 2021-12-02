@@ -32,9 +32,9 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Alex: Check if there is any improvement needed for building from source on Hackathon systems.
   
 ### OpenMP migration of CoreNEURON NrnThread / model data transfer
-- [ ] Nico: Make usage of OpenACC API's (`acc_memcpy_to_device` and `acc_copyin`) portable for OpenMP as well as OpenACC.
+- [ ] Nico + Alex: Make usage of OpenACC API's (`acc_memcpy_to_device` and `acc_copyin`) portable for OpenMP as well as OpenACC.
       In short https://github.com/BlueBrain/CoreNeuron/blob/master/coreneuron/gpu/nrn_acc_manager.cpp should become OpenACC as well as OpenMP.
-- [ ] Nico: Test first ringtest and then channel-benchmark for the correctness of the migration
+- [ ] Nico + Alex: Test first ringtest and then channel-benchmark for the correctness of the migration
 - [ ] Pramod: Review OpenACC/OpenMP interoperability via API calls, see e.g. https://forums.developer.nvidia.com/t/openacc-and-openmp-data-interoperability/181866.
 
 ### Random123 and OpenMP portability
