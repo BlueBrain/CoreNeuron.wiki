@@ -5,17 +5,17 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 
 ## Preparatory Tasks
 
-- [ ] Pramod  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?), Blocked due to access issue
+- [ ] Olli  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?), Blocked due to access issue
 - [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC), Blocked due to access issue
 - [x] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
-- [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 - [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
 - [ ] Omar    - List of all OpenACC directives and APIs used in the CoreNEURON + NMODL. See https://github.com/neuronsimulator/gpuhackathon/blob/main/overview.md
+- [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 
 - [ ] First Day Presentation Preparation
   - [ ] Pramod + Olli: 3 min Introduction
   - [ ] Ioannis + Christos: Solver introduction to mentors
-  - [ ] Omar + Olli: Compute loop + DSL code generation introduction to mentors
+  - [ ] Pramod + Omar + Olli: Compute loop + DSL code generation introduction to mentors
 
 ## Hackathon Tasks
 
