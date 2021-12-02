@@ -87,10 +87,10 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 These are instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
 
 ```bash
-module load nvhpc/21.9 python cmake flex
+module load nvhpc/21.9 python/3.7.0 cmake flex bison
 module swap cuda/10.1.243 cuda/10.2.89
 module use /autofs/nccsopen-svm1_proj/gen170/neuron/spack_modules/linux-rhel7-power9le
-module load caliper ninja
+module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
 export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
 export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
 ```
@@ -98,10 +98,9 @@ export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
 ```bash
 # clone repository
 cd $HOME
-git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
-cd CoreNeuron && mkdir -p build && cd build
+git clone --branch hackathon_main https://github.com/BlueBrain # or: git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git cd CoreNeuron && mkdir -p build && cd build
 cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/
-cmake --build . --parallel
+cmake --build . --parallel 8
 ```
 
 ### Running
@@ -120,13 +119,13 @@ Now rub a tiny, functional test on the GPU:
 bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpumps" -Is $SHELL
 ```
 
-* Make sure to load necessary modules:
+* Make necessary modules are loaded:
 
 ```bash
-module load nvhpc/21.9 python cmake
+module load nvhpc/21.9 python/3.7.0 cmake flex bison
 module swap cuda/10.1.243 cuda/10.2.89
 module use /autofs/nccsopen-svm1_proj/gen170/neuron/spack_modules/linux-rhel7-power9le
-module load caliper
+module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
 ```
 
 * Run simple function test on the GPU:
