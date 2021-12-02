@@ -7,13 +7,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 
 - [ ] Pramod  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?), Blocked due to access issue
 - [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC), Blocked due to access issue
-- [ ] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
-  ```
-   bash-4.2$ $HOME/CoreNeuron/build/bin/ppc64le/special-core   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1320-cells-2-ranks/
-   ...
-   Memory (MBs) :          Before nrn_setup : Max 193.3750, Min 193.3750, Avg 193.3750
-   /ccsopen/home/kumbhar/CoreNeuron/coreneuron/io/nrn_filehandler.cpp:65: Assertion 'n_scan == 1' failed.
-  ```
+- [x] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
 - [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 - [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
 - [ ] Omar    - List of all OpenACC directives and APIs used in the CoreNEURON + NMODL. See https://github.com/neuronsimulator/gpuhackathon/blob/main/overview.md
