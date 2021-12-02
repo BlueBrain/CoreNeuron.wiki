@@ -11,7 +11,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Olli  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?), Blocked due to access issue
 - [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC), Blocked due to access issue
 - [x] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
-- [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
+- [x] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
 - [ ] Omar    - List of all OpenACC directives and APIs used in the CoreNEURON + NMODL. See https://github.com/neuronsimulator/gpuhackathon/blob/main/overview.md
 - [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 
@@ -400,3 +400,6 @@ CALI_CONFIG=nvtx OMP_NUM_THREADS=1 nsys profile --env-var NSYS_NVTX_PROFILER_REG
 Some other notes:
 * during development, just use simple ring test (for quick iteration)
 * install nmodl master into project space `$CFS/ntrain9/neuron` so that mentors or other people can just use standard version for profiling or other non-codegen related tasks.
+
+## Additional useful repositories
+* Repository and branch which includes lots of tests of OpenACC and OpenMP interoperability https://github.com/iomaganaris/openMP_GPU/tree/magkanar/example. Also the code mentioned in https://forums.developer.nvidia.com/t/openacc-and-openmp-data-interoperability/181866/2
