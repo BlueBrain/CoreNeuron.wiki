@@ -5,8 +5,8 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 
 ## Preparatory Tasks
 
-- [ ] Pramod  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?)
-- [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC)
+- [ ] Pramod  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?), Blocked due to access issue
+- [ ] Pramod  - Update Ascent instructions to enable NMODL (same as NERSC), Blocked due to access issue
 - [ ] Olli    - Channel benchmark failing on Ascent during load input dataset. Should we re-generate data on Ascent?
   ```
    bash-4.2$ $HOME/CoreNeuron/build/bin/ppc64le/special-core   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1320-cells-2-ranks/
