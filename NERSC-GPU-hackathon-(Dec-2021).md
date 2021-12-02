@@ -103,6 +103,16 @@ cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON 
 cmake --build . --parallel 8
 ```
 
+if you are not working on the DSL-to-C++ translator (NMODL), which is a bit slow to compile, you can skip loading
+```bash
+py-pytest py-sympy py-jinja2 py-pyyaml
+```
+and pass
+```bash
+-DCORENRN_NMODL_DIR=/autofs/nccsopen-svm1_proj/gen170/neuron/spack/opt/spack/linux-rhel7-power9le/gcc-8.1.1/nmodl-0.3.0.20111202-vsix37fwy46ey6p66sg4nkkliey5c6zl
+```
+to `cmake`.
+
 ### Running
 
 As **$HOME** is not writable, create your own directory into the project directory:
