@@ -3,6 +3,9 @@
 This page summarises preparations for the hackathon on the 2nd/8th/9th/10th December 2021.
 We will use CoreNEURON+NMODL with a few sets of test model data.
 
+
+**NOTE** If you see any issues that we need to be handled after hackathon should be created in https://github.com/neuronsimulator/gpuhackathon/issues
+
 ## Preparatory Tasks
 
 - [ ] Olli  - Install Caliper, Jinja2 PyYAML Pytest Sympy on Ascent (via Spack or Standalone?), Blocked due to access issue
