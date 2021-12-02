@@ -32,7 +32,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Pramod: Review OpenACC/OpenMP interoperability via API calls, see e.g. https://forums.developer.nvidia.com/t/openacc-and-openmp-data-interoperability/181866.
 
 ### Random123 and OpenMP portability
-- [ ] Omar: Add OpenMP offload example like https://bbpcode.epfl.ch/reps/user/kumbhar/cunrnran123/tree/mainacc.c (still using CUDA Random123)
+- [ ] Omar: Add OpenMP offload example like https://bbpcode.epfl.ch/reps/user/kumbhar/cunrnran123/tree/mainacc.c (still using CUDA Random123) -- it moved to GitLab https://bbpgitlab.epfl.ch/hpc/user/cunrnran123
 - [ ] Omar: Trying Random123 directly in OpenMP offload regions
 - [ ] Omar: Anything to discuss / ask to mentors about Random123 portability on different gpus?
 
