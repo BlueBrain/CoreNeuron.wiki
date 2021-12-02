@@ -101,7 +101,7 @@ export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
 cd $HOME
 git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
 cd CoreNeuron && mkdir -p build && cd build
-cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc
+cmake .. -DCORENRN_ENABLE_CALIPER_PROFILING=OFF -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=OFF -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/
 cmake --build . --parallel
 ```
 
@@ -134,11 +134,11 @@ module swap cuda/10.1.243 cuda/10.2.89
 OMP_NUM_THREADS=1 jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
 ```
 
-* Run a channel-benchmark test :construction: ⚠️ (not working)
+* Run a channel-benchmark test
 
 ```bash
-NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 
-  jsrun --gpu_per_rs 2 -n 2 $HOME/CoreNeuron/build/bin/ppc64le/special-core \
+NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
+  jsrun --gpu_per_rs 2 -n 2 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1320-cells-2-ranks/ \
   --mpi --gpu --cell-permute=2 --tstop=100
 ```
