@@ -18,7 +18,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Ioannis - Generate & copy input dataset for Solver analysis and optimisation during Hackathon. Add info on this wiki page for the same.
 - [ ] Omar    - List of all OpenACC directives and APIs used in the CoreNEURON + NMODL. See https://github.com/neuronsimulator/gpuhackathon/blob/main/overview.md
 
-- [ ] First Day Presentation 
+- [ ] First Day Presentation Preparation
   - [ ] Pramod + Olli: 3 min Introduction
   - [ ] Ioannis + Christos: Solver introduction to mentors
   - [ ] Omar + Olli: Compute loop + DSL code generation introduction to mentors
