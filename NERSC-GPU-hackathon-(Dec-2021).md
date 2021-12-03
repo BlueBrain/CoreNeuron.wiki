@@ -98,7 +98,7 @@ export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
 ```bash
 # clone repository
 cd $HOME
-git clone --branch hackathon_main https://github.com/BlueBrain # or: git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git cd CoreNeuron && mkdir -p build && cd build
+git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron # or: git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git cd CoreNeuron && mkdir -p build && cd build
 cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/
 cmake --build . --parallel 8
 ```
