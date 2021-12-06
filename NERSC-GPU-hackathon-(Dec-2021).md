@@ -154,6 +154,34 @@ NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
   --mpi --gpu --cell-permute=2 --tstop=100
 ```
 
+* List of CoreNEURON datasets
+
+For the purposes of the hackathon we have provided two datasets that cover the basic use cases for the coming days.
+1. For running small tests you may use the following data set:
+```
+/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1440-cells-1-rank
+```
+This data set has a circuit of 1440 cells and is meant to be simulated with 1 MPI rank.
+To run CoreNEURON with this data set you may use the following command:
+```
+NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
+  jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
+  --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1440-cells-1-rank \
+  --mpi --gpu --cell-permute=2 --tstop=5
+```
+2. For running the simulator to gather profiling or other performance measurements you may use the following data set:
+```
+/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks
+```
+This data set resembles a production level simulation with a large enough circuit to fill up most of the GPU memory. It is meant to be executed on 6 MPI ranks and consists of 8800 cells.
+To run CoreNEURON with this data set you may use the following command:
+```
+NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
+  jsrun -n 1 --cpu_per_rs 6 --tasks_per_rs 6 --gpu_per_rs 1 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
+  --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks \
+  --mpi --gpu --cell-permute=2 --tstop=5
+```
+
 ## Perlmutter
 
 ### Building
