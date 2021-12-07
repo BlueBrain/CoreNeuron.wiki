@@ -142,42 +142,48 @@ module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
 OMP_NUM_THREADS=1 jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
 ```
 
-* Run a channel-benchmark test
-
-```bash
-NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
-  jsrun --gpu_per_rs 2 -n 2 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
-  --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1320-cells-2-ranks/ \
-  --mpi --gpu --cell-permute=2 --tstop=100
-```
-
-* List of CoreNEURON datasets
+### Which Input Model Datasets To Use?
 
 For the purposes of the hackathon we have provided two datasets that cover the basic use cases for the coming days.
-1. For running small tests you may use the following data set:
+
+##### 1. Small dataset for development & testing
+
+For running small tests you should use the following data set:
+
 ```
 /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1440-cells-1-rank
 ```
+
 This data set has a circuit of 1440 cells and is meant to be simulated with 1 MPI rank on 1 GPU.
+
 To run CoreNEURON with this data set you may use the following command:
+
 ```
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
   jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1440-cells-1-rank \
   --mpi --gpu --cell-permute=2 --tstop=5
 ```
-2. For running the simulator to gather profiling or other performance measurements you may use the following data set:
+
+#### 2. Large dataset for profiling and benchmarking
+
+For running the simulator to gather profiling or other performance measurements you should use the following data set:
+
 ```
 /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks
 ```
-This data set resembles a production level simulation with a large enough circuit to fill up most of the GPU memory. It is meant to be executed on 6 MPI ranks on 1 GPU with MPS and consists of 8800 cells.
+
+This data set resembles a production level simulation with a large enough circuit to fill up most of the GPU memory (~14GB). It is meant to be executed on 6 MPI ranks or 6 threads on 1 GPU and consists of 8800 cells. Note that MPS needs to be enabled if you are using pure MPI execution.
+
 To run CoreNEURON with this data set you may use the following command:
+
 ```
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
   jsrun -n 1 --cpu_per_rs 6 --tasks_per_rs 6 --gpu_per_rs 1 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks \
   --mpi --gpu --cell-permute=2 --tstop=5
 ```
+
 
 ## Perlmutter
 
