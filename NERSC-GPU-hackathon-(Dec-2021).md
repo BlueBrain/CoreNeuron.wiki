@@ -158,7 +158,7 @@ For the purposes of the hackathon we have provided two datasets that cover the b
 ```
 /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1440-cells-1-rank
 ```
-This data set has a circuit of 1440 cells and is meant to be simulated with 1 MPI rank.
+This data set has a circuit of 1440 cells and is meant to be simulated with 1 MPI rank on 1 GPU.
 To run CoreNEURON with this data set you may use the following command:
 ```
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
@@ -170,7 +170,7 @@ NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
 ```
 /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks
 ```
-This data set resembles a production level simulation with a large enough circuit to fill up most of the GPU memory. It is meant to be executed on 6 MPI ranks and consists of 8800 cells.
+This data set resembles a production level simulation with a large enough circuit to fill up most of the GPU memory. It is meant to be executed on 6 MPI ranks on 1 GPU with MPS and consists of 8800 cells.
 To run CoreNEURON with this data set you may use the following command:
 ```
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
