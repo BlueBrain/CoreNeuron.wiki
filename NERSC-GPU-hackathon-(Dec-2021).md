@@ -52,7 +52,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 
 - [x] Olli - Update codegen backend to emit OpenMP constructs with OpenACC (ongoing)
   - [x] https://github.com/BlueBrain/nmodl/pull/780
-  - [ ] https://github.com/BlueBrain/CoreNeuron/pull/693
+  - [x] https://github.com/BlueBrain/CoreNeuron/pull/693
 - [ ] Olli + Omar - Review with the mentors performance aspects (e.g. `present` vs `map` aspects)
 
 ### CoreNEURON OpenMP migration
@@ -61,6 +61,7 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [x] Olli: Try simple OpenMP + OpenACC offload test (e.g. with inbuilt ring test)
 - [x] Olli: Update Hines Solver in coreneuron with OpenMP (ongoing)
    - [ ] - Christos + Ioannis to review: https://github.com/BlueBrain/CoreNeuron/pull/693
+   - [ ] - Confirm if we need an OpenMP equivalent to `#pragma acc loop seq`
 - [ ] Pramod: Measure performance difference between OpenMP and OpenACC runs
 - [x] Olli: Under coreneuron event communication part, start tackling OpenACC pragmas or API calls that are not converted to OpenMP  
 
