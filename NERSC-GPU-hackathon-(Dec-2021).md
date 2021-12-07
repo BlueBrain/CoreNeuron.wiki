@@ -15,10 +15,10 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] Omar    - List of all OpenACC directives and APIs used in the CoreNEURON + NMODL. See https://github.com/neuronsimulator/gpuhackathon/blob/main/overview.md
 - [ ] Olli    - Common profiling/benchmarking script which could compare & plot OpenMP vs OpenACC runtimes
 
-- [ ] First Day Presentation Preparation
+- [x] First Day Presentation Preparation
   - [x] Pramod + Olli: 3 min Introduction
-  - [ ] Ioannis + Christos: Solver introduction to mentors
-  - [ ] Pramod + Omar + Olli: Compute loop + DSL code generation introduction to mentors
+  - [x] Ioannis + Christos: Solver introduction to mentors
+  - [x] Pramod + Omar + Olli: Compute loop + DSL code generation introduction to mentors
 
 ## Hackathon Tasks
 
@@ -50,21 +50,19 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 
 ### NMODL Code Generation & OpenMP Migration
 
-- [ ] Olli - Update codegen backend to emit OpenMP constructs with OpenACC (ongoing)
-- [ ] Omar - Review code generation backend implementation https://github.com/BlueBrain/nmodl/pull/780
-- [ ] Olli + Omar - Review with the mentors performance aspects (e.g. `present` vs `map` aspects)
-- [ ] Olli + Pramod - Review corresponding OpenMP directives and APIs used in place of OpenACC
+- [x] Olli - Update codegen backend to emit OpenMP constructs with OpenACC (ongoing)
+  - [x] https://github.com/BlueBrain/nmodl/pull/780
   - [ ] https://github.com/BlueBrain/CoreNeuron/pull/693
-  - [ ] https://github.com/BlueBrain/nmodl/pull/780
+- [ ] Olli + Omar - Review with the mentors performance aspects (e.g. `present` vs `map` aspects)
 
 ### CoreNEURON OpenMP migration
 
 - [x] Build system changes to enable OpenMP target offload as well as OpenACC
 - [x] Olli: Try simple OpenMP + OpenACC offload test (e.g. with inbuilt ring test)
-- [ ] Olli: Update Hines Solver in coreneuron with OpenMP (ongoing)
+- [x] Olli: Update Hines Solver in coreneuron with OpenMP (ongoing)
    - [ ] - Christos + Ioannis to review: https://github.com/BlueBrain/CoreNeuron/pull/693
 - [ ] Pramod: Measure performance difference between OpenMP and OpenACC runs
-- [ ] Olli: Under coreneuron event communication part, start tackling OpenACC pragmas or API calls that are not converted to OpenMP  
+- [x] Olli: Under coreneuron event communication part, start tackling OpenACC pragmas or API calls that are not converted to OpenMP  
 
 ### Eigen Compatibility Issues
 
@@ -80,7 +78,6 @@ We will use CoreNEURON+NMODL with a few sets of test model data.
 - [ ] First, check/fix https://github.com/BlueBrain/CoreNeuron/issues/594
 - [ ] Re-measure the slowdown from using unified memory (ringtest + channel-benchmark)
 - [ ] Identify which data structures are causing the slowdown. How to identify this easily with the tools?
-
 
 ## Ascent
 
