@@ -138,6 +138,29 @@ module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml boost
 OMP_NUM_THREADS=1 jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi
 ```
 
+* How to generate NSight System report with simple ringtest:
+
+```bash
+module load nvhpc/21.9
+module swap cuda cuda/11.0.2
+module use /autofs/nccsopen-svm1_proj/gen170/neuron/spack_modules/linux-rhel7-power9le
+module load caliper
+module load nsight-systems/2021.5.1.117
+OMP_NUM_THREADS=1 jsrun -E LD_PRELOAD=/opt/ibm/spectrum_mpi/lib/pami_471/libpami.so --gpu_per_rs 1 -n 1 nsys profile --env-var NSYS_NVTX_PROFILER_REGISTER_ONLY=0,CALI_CONFIG=nvtx,OMP_NUM_THREADS=$OMP_NUM_THREADS --trace=cuda,nvtx,openacc,openmp --capture-range=nvtx --nvtx-capture=simulation -o ring_report $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi --cell-permute 2
+```
+
+* How to generate full NSight Compute report with simple ringtest for a single kernel:
+
+```bash
+module load nvhpc/21.9
+module swap cuda cuda/11.0.2
+module use /autofs/nccsopen-svm1_proj/gen170/neuron/spack_modules/linux-rhel7-power9le
+module load caliper
+module load nsight-compute/2021.2.2
+OMP_NUM_THREADS=1 jsrun --gpu_per_rs 1 -n 1 ncu -k <kernel_name_you_want_to_analyze> -f --profile-from-start=off --target-processes all --set full -o ring_report $HOME/CoreNeuron/build/bin/ppc64le/special-core -e 1 -d $HOME/CoreNeuron/tests/integration/ring --gpu --mpi --cell-permute 2
+```
+
+
 ### Which Input Model Datasets To Use?
 
 For the purposes of the hackathon we have provided two datasets that cover the basic use cases for the coming days.
