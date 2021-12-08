@@ -113,7 +113,7 @@ mkdir -p /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/users/$USER
 cd /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/users/$USER
 ```
 
-Now rub a tiny, functional test on the GPU:
+Now run a tiny, functional test on the GPU:
 
 * Allocate a node
 ```bash
@@ -152,7 +152,7 @@ This data set has a circuit of 1440 cells and is meant to be simulated with 1 MP
 
 To run CoreNEURON with this data set you may use the following command:
 
-```
+```bash
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
   jsrun --gpu_per_rs 1 -n 1 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1440-cells-1-rank \
@@ -171,13 +171,12 @@ This data set resembles a production level simulation with a large enough circui
 
 To run CoreNEURON with this data set you may use the following command:
 
-```
+```bash
 NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
   jsrun -n 1 --cpu_per_rs 6 --tasks_per_rs 6 --gpu_per_rs 1 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks \
   --mpi --gpu --cell-permute=2 --tstop=5
 ```
-
 
 ## Perlmutter
 
