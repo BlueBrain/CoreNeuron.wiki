@@ -167,7 +167,9 @@ For running the simulator to gather profiling or other performance measurements 
 /ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks
 ```
 
-This data set resembles a production level simulation with a large enough circuit to fill up most of the GPU memory (~14GB). It is meant to be executed on 6 MPI ranks or 6 threads on 1 GPU and consists of 8800 cells. Note that MPS needs to be enabled if you are using pure MPI execution.
+This data set resembles a production level simulation with a large enough circuit to fill up most of the GPU memory (~14GB).
+It is meant to be executed on 6 MPI ranks or 6 threads on 1 GPU and consists of 8800 cells.
+Note that MPS needs to be enabled if you are using pure MPI execution and MPS is not currently working on Ascent with CUDA 11.0, so we need to run this with 1 rank / 6 threads / 1 GPU.
 
 To run CoreNEURON with this data set you may use the following command:
 
