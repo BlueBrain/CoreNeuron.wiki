@@ -87,7 +87,7 @@ These are instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
 ```bash
 module load nvhpc/21.9 python/3.7.0 cmake flex bison
 module swap cuda/10.1.243 cuda/10.2.89
-module use /autofs/nccsopen-svm1_proj/gen170/neuron/spack_modules/linux-rhel7-power9le
+module use /ccsopen/proj/gen170/neuron/spack_modules/linux-rhel7-power9le
 module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
 export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
 export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
@@ -133,7 +133,7 @@ bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpumps" -Is $SHELL
 ```bash
 module load nvhpc/21.9 python/3.7.0 cmake flex bison
 module swap cuda/10.1.243 cuda/10.2.89
-module use /autofs/nccsopen-svm1_proj/gen170/neuron/spack_modules/linux-rhel7-power9le
+module use /ccsopen/proj/gen170/neuron/spack_modules/linux-rhel7-power9le
 module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
 ```
 
