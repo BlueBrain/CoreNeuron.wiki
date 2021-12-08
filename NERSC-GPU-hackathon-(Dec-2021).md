@@ -88,10 +88,12 @@ These are instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
 module load nvhpc/21.9 python/3.7.0 cmake flex bison
 module swap cuda/10.1.243 cuda/11.0.2
 module use /ccsopen/proj/gen170/neuron/spack_modules/linux-rhel7-power9le
-module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
+module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml boost
 export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
 export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
 ```
+
+Note that Boost is an optional dependency, but it has an apparently-significant impact on both initialisation time and profiling time when using NSight Compute.
 
 ```bash
 # clone repository
@@ -100,7 +102,7 @@ git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron # or: 
 cd CoreNeuron
 git submodule update --recursive
 mkdir -p build && cd build
-cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/ -DCMAKE_CXX_FLAGS="-gpu=cuda11.0"
+cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/ -DCMAKE_CXX_FLAGS="-gpu=cuda11.0" -DCORENRN_ENABLE_UNIT_TESTS=OFF
 cmake --build . --parallel 8
 ```
 
@@ -127,7 +129,7 @@ Note: `gpumps` here would enable MPS, but that is incompatible with the CUDA 11.
 module load nvhpc/21.9 python/3.7.0 cmake flex bison
 module swap cuda/10.1.243 cuda/11.0.2
 module use /ccsopen/proj/gen170/neuron/spack_modules/linux-rhel7-power9le
-module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
+module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml boost
 ```
 
 * Run simple function test on the GPU:
@@ -174,8 +176,8 @@ Note that MPS needs to be enabled if you are using pure MPI execution and MPS is
 To run CoreNEURON with this data set you may use the following command:
 
 ```bash
-NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
-  jsrun -n 1 --cpu_per_rs 6 --tasks_per_rs 6 --gpu_per_rs 1 $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
+NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=6 \
+  jsrun -n 1 --cpu_per_rs 6 --tasks_per_rs 1 --gpu_per_rs 1 --bind rs $HOME/CoreNeuron/build/benchmark/ppc64le/special-core \
   --datpath=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks \
   --mpi --gpu --cell-permute=2 --tstop=5
 ```
