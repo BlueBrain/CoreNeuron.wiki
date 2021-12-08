@@ -180,6 +180,8 @@ NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 \
   --mpi --gpu --cell-permute=2 --tstop=5
 ```
 
+Note: The datasets were generated with 1k synapses/cell and 100 stimuli/cell. Number of synapses and stimuli are fewer than the original model. 
+
 ## Perlmutter
 
 ### Building
