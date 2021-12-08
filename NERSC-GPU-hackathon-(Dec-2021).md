@@ -86,7 +86,7 @@ These are instructions to build + run on Ascent (`login1.ascent.olcf.ornl.gov`).
 
 ```bash
 module load nvhpc/21.9 python/3.7.0 cmake flex bison
-module swap cuda/10.1.243 cuda/10.2.89
+module swap cuda/10.1.243 cuda/11.0.2
 module use /ccsopen/proj/gen170/neuron/spack_modules/linux-rhel7-power9le
 module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
 export NVLOCALRC=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/localrc
@@ -97,21 +97,12 @@ export PATH=/sw/ascent/gcc/6.4.0/bin:$PATH
 # clone repository
 cd $HOME
 git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron # or: git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git
-cd CoreNeuron && mkdir -p build && cd build
-cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/ -DCORENRN_ENABLE_OPENMP_OFFLOAD=OFF
+cd CoreNeuron
+git submodule update --recursive
+mkdir -p build && cd build
+cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/ -DCMAKE_CXX_FLAGS="-gpu=cuda11.0"
 cmake --build . --parallel 8
 ```
-Note that the `-DCORENRN_ENABLE_OPENMP_OFFLOAD=OFF` option disables the new OpenMP target offload support, because we have not been able to make this compile on the Ascent system (CUDA 10.2 + `-cuda` + `-mp=gpu` is a bad mix).
-
-if you are not working on the DSL-to-C++ translator (NMODL), which is a bit slow to compile, you can skip loading
-```bash
-py-pytest py-sympy py-jinja2 py-pyyaml
-```
-and pass
-```bash
--DCORENRN_NMODL_DIR=/autofs/nccsopen-svm1_proj/gen170/neuron/spack/opt/spack/linux-rhel7-power9le/gcc-8.1.1/nmodl-0.3.0.20111202-vsix37fwy46ey6p66sg4nkkliey5c6zl
-```
-to `cmake`.
 
 ### Running
 
@@ -126,14 +117,15 @@ Now rub a tiny, functional test on the GPU:
 
 * Allocate a node
 ```bash
-bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpumps" -Is $SHELL
+bsub -P GEN170 -J neuron -W 90 -nnodes 1 -alloc_flags "gpudefault" -Is $SHELL
 ```
+Note: `gpumps` here would enable MPS, but that is incompatible with the CUDA 11.0 version we are using here.
 
 * Make necessary modules are loaded:
 
 ```bash
 module load nvhpc/21.9 python/3.7.0 cmake flex bison
-module swap cuda/10.1.243 cuda/10.2.89
+module swap cuda/10.1.243 cuda/11.0.2
 module use /ccsopen/proj/gen170/neuron/spack_modules/linux-rhel7-power9le
 module load caliper ninja py-pytest py-sympy py-jinja2 py-pyyaml
 ```
