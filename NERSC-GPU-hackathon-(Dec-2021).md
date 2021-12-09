@@ -219,7 +219,9 @@ We have ourselves inserted an installation of NVHPC 21.9 (module `nvidia/21.9`) 
 ```bash
 # clone repository
 git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git # or git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron.git
-cd CoreNeuron && mkdir -p build && cd build
+cd CoreNeuron
+git submodule update -f --init --recursive
+mkdir -p build && cd build
 
 # allocate node
 salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
@@ -230,7 +232,7 @@ module use /global/cfs/cdirs/ntrain9/neuron/modules
 module use /global/cfs/cdirs/ntrain9/neuron/spack_modules/cray-sles15-zen2
 
 # Load modules: prefer CUDA 11.4 from NVHPC/21.9
-module swap cuda cuda/11.4.1
+module load cudatoolkit/21.9_11.4
 module load cmake nvidia/21.9 python caliper ninja py-pytest py-pyyaml py-jinja2 py-sympy
 
 # Build CoreNEURON
@@ -244,50 +246,32 @@ cmake .. -G Ninja \
   -DCMAKE_CUDA_COMPILER=nvcc \
   -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" \
   -DCMAKE_CXX_COMPILER=CC \
-  -DCMAKE_CUDA_ARCHITECTURES=80 \
-  -DCORENRN_NMODL_DIR=/global/cfs/cdirs/ntrain9/neuron/spack/cray-sles15-zen2/gcc-9.3.0/nmodl-0.3.0.20111126-m2kos252sgvxkq7xltv5w35e4irae7gj
+  -DCMAKE_CUDA_ARCHITECTURES=80 
 
 cmake --build . --parallel
-ctest --output-on-failure -j 16
+ctest --output-on-failure -j 16 # optional
 ```
-
-If you are working on the NMODL code generation, avoid `-DCORENRN_NMODL_DIR=..` option or provide your own install directory `-DCORENRN_NMODL_DIR=..`.
 
 ### Running on interactive session
 
 If you haven't allocated a session
 
 ```console
-salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 2 --account=ntrain9_g
+salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 1 --account=ntrain9_g -n 1 --cpus-per-task 6
 ```
 
 Note that we are setting `NVCOMPILER_ACC_SYNCHRONOUS=1` below so that we get correct timings for individual kernels. Otherwise kernel timings are incorrect due to async launch.
 
-#### Run simple ringtest, not a compute intensive test, just for functionality check:### 
-
-```
-NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 CALI_CONFIG=runtime-report,calc.inclusive srun -n 2 benchmark/x86_64/special-core -e 1 --datpath=../tests/integration/ring --mpi --gpu --cell-permute=2
-
- Duke, Yale, and the BlueBrain Project -- Copyright 1984-2020
- Version : 1.0 84a7f50 (2021-11-25 18:03:04 +0100)
-
- Additional mechanisms from files
- Ca.mod CaDynamics_DC0.mod CaDynamics_E2.mod Ca_HVA.mod Ca_HVA2.mod Ca_LVAst.mod CoreConfig.mod Ih.mod Im.mod K_Pst.mod K_Tst.mod KdShu2007.mod NaTa_t.mod NaTg.mod NaTs2_t.mod Nap_Et2.mod ProbAMPANMDA_EMS.mod ProbGABAAB_EMS.mod ProfileHelper.mod SK_E2.mod SKv3_1.mod TTXDynamicsSwitch.mod VecStim.mod cacumm.mod cacummb.mod cagk.mod cal2.mod can2.mod cat.mod exp2syn.mod expsyn.mod gap.mod h.mod halfgap.mod hh.mod kadist.mod kaprox.mod kca.mod kd.mod kd2.mod kdb.mod kdrbca1.mod kdrca1.mod km.mod kmb.mod na3n.mod naxn.mod netstim.mod netstim_inhpoisson.mod new_calcium_channels.mod passive.mod pattern.mod stim.mod svclmp.mod
-
- num_mpi=2
- num_omp_thread=1
-
- Info : 2 GPUs shared by 2 ranks per node
-...
-
-```
 
 #### Run a channel-benchmark test
 
 ```
-NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 CALI_CONFIG=runtime-report,calc.inclusive \
-  srun -n 2 benchmark/x86_64/special-core \
-  --datpath=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-1320-cells-2-ranks/ \
+# NVCOMPILER_ACC_SYNCHRONOUS=1 // if necessary
+
+OMP_NUM_THREADS=6
+CALI_CONFIG=runtime-report,calc.inclusive \
+  srun -n 1 benchmark/x86_64/special-core \
+  --datpath=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks \
   --mpi --gpu --cell-permute=2 --tstop=100
 
  Duke, Yale, and the BlueBrain Project -- Copyright 1984-2020
@@ -296,10 +280,9 @@ NVCOMPILER_ACC_SYNCHRONOUS=1 OMP_NUM_THREADS=1 CALI_CONFIG=runtime-report,calc.i
  Additional mechanisms from files
  Ca.mod CaDynamics_DC0.mod CaDynamics_E2.mod Ca_HVA.mod Ca_HVA2.mod Ca_LVAst.mod CoreConfig.mod Ih.mod Im.mod K_Pst.mod K_Tst.mod KdShu2007.mod NaTa_t.mod NaTg.mod NaTs2_t.mod Nap_Et2.mod ProbAMPANMDA_EMS.mod ProbGABAAB_EMS.mod ProfileHelper.mod SK_E2.mod SKv3_1.mod TTXDynamicsSwitch.mod VecStim.mod cacumm.mod cacummb.mod cagk.mod cal2.mod can2.mod cat.mod exp2syn.mod expsyn.mod gap.mod h.mod halfgap.mod hh.mod kadist.mod kaprox.mod kca.mod kd.mod kd2.mod kdb.mod kdrbca1.mod kdrca1.mod km.mod kmb.mod na3n.mod naxn.mod netstim.mod netstim_inhpoisson.mod new_calcium_channels.mod passive.mod pattern.mod stim.mod svclmp.mod
 
- num_mpi=2
+ num_mpi=6
  num_omp_thread=1
 
- Info : 2 GPUs shared by 2 ranks per node
 
 ....
 Solver Time : 16.2698
