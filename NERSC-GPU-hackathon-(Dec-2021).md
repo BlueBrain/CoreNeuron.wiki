@@ -453,3 +453,6 @@ Some other notes:
 
 ## Additional useful repositories
 * Repository and branch which includes lots of tests of OpenACC and OpenMP interoperability https://github.com/iomaganaris/openMP_GPU/tree/magkanar/example. Also the code mentioned in https://forums.developer.nvidia.com/t/openacc-and-openmp-data-interoperability/181866/2
+
+## Bugs
+* With the hackathon_main branch, if we build with `-DCMAKE_BUILD_TYPE=Debug`, `ring_permute2_TEST` and `ring_gap_permute2_TEST` are failing.
