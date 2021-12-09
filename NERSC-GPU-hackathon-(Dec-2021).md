@@ -224,7 +224,7 @@ git submodule update -f --init --recursive
 mkdir -p build && cd build
 
 # allocate node
-salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 4 --account=ntrain9_g
+salloc --nodes 1 --qos interactive --time 01:00:00 --constraint gpu --gpus 1 --account=ntrain9_g -n 1 --cpus-per-task 6
 
 # Use our own hand-crafted modules for cuda 11.4 (from nvhpc/21.9) and PrgEnv-nvidia for nvhpc 21.9
 module use /global/cfs/cdirs/ntrain9/neuron/modules
