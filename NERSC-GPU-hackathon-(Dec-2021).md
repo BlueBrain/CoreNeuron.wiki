@@ -268,7 +268,7 @@ Note that we are setting `NVCOMPILER_ACC_SYNCHRONOUS=1` below so that we get cor
 ```
 # NVCOMPILER_ACC_SYNCHRONOUS=1 // if necessary
 
-OMP_NUM_THREADS=6
+OMP_NUM_THREADS=6 \
 CALI_CONFIG=runtime-report,calc.inclusive \
   srun -n 1 benchmark/x86_64/special-core \
   --datpath=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021/channel-benchmark-all-8800-cells-6-ranks \
