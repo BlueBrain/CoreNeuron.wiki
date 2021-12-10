@@ -100,6 +100,7 @@ Note that Boost is an optional dependency, but it has an apparently-significant 
 cd $HOME
 git clone --branch hackathon_main https://github.com/BlueBrain/CoreNeuron # or: git clone --branch hackathon_main git@github.com:BlueBrain/CoreNeuron.git
 cd CoreNeuron
+git checkout 96498142ce60d15edbd4c5161c7153f41eda6b20 #for the mentors
 git submodule update -f --init --recursive
 mkdir -p build && cd build
 cmake .. -G Ninja -DCORENRN_ENABLE_CALIPER_PROFILING=ON -DCORENRN_ENABLE_GPU=ON -DCORENRN_ENABLE_NMODL=ON -DCMAKE_INSTALL_PREFIX=../install  -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0"  -DCMAKE_CUDA_ARCHITECTURES=70 -DCMAKE_CUDA_COMPILER=nvcc -DCORENRN_EXTERNAL_BENCHMARK_DATA=/ccsopen/proj/gen170/neuron/nersc-gpu-hackathon-dec-2021/ -DCMAKE_CXX_FLAGS="-gpu=cuda11.0" -DCORENRN_ENABLE_UNIT_TESTS=OFF
