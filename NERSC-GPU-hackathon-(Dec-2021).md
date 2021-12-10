@@ -233,20 +233,20 @@ module use /global/cfs/cdirs/ntrain9/neuron/spack_modules/cray-sles15-zen2
 
 # Load modules: prefer CUDA 11.4 from NVHPC/21.9
 module load cudatoolkit/21.9_11.4
-module load cmake nvidia/21.9 python caliper ninja py-pytest py-pyyaml py-jinja2 py-sympy
+module load cmake nvidia/21.9 python caliper ninja py-pytest py-pyyaml py-jinja2 py-sympy boost/1.77.0
 
 # Build CoreNEURON
 cmake .. -G Ninja \
   -DCORENRN_ENABLE_CALIPER_PROFILING=ON  \
   -DCORENRN_ENABLE_GPU=ON \
   -DCORENRN_ENABLE_NMODL=ON \
-  -DCORENRN_NMODL_FLAGS="sympy --analytic" \
   -DCORENRN_EXTERNAL_BENCHMARK_DATA=$CFS/ntrain9/neuron/nersc-gpu-hackathon-dec-2021 \
   -DCMAKE_INSTALL_PREFIX=../install \
   -DCMAKE_CUDA_COMPILER=nvcc \
   -DCMAKE_CXX_FLAGS="-DR123_USE_SSE=0" \
   -DCMAKE_CXX_COMPILER=CC \
-  -DCMAKE_CUDA_ARCHITECTURES=80 
+  -DCMAKE_CUDA_ARCHITECTURES=80 \
+  -DCORENRN_ENABLE_UNIT_TESTS=OFF
 
 cmake --build . --parallel
 ctest --output-on-failure -j 16 # optional
